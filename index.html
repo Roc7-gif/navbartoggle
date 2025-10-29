@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Déroulant </title>
+</head>
+<body>
+    <style>
+        :root{
+            --primary : rgb(132, 4, 132) ; 
+            --secondary : rgb(108, 164, 213) ;
+            --light : #f7f7f7 ; 
+            --dark : #333; 
+            --nav-height : 60px; 
+        }
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: var(--light);
+            min-height: 100vh;
+            display: block;
+            justify-content:  justify;
+        }
+        nav{
+            background-color: var(--primary);
+            display: flex ;
+            justify-content: space-between;
+            padding-inline: 10px;
+            height: var(--nav-height);
+
+        }
+        .nav-title{
+            font-size: xxx-large;
+            font-family: cursive;
+            color: var(--secondary);
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+        .nav-list ul{
+            display: flex ;
+            list-style-type: none;
+            gap: 25px;
+            font-size: x-large;
+            height: 100%;
+            margin-right: 90px;
+
+        }
+        .nav-list ul li {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: var(--light);
+            min-width: max-content;
+            cursor: pointer;
+        }
+        .nav-list ul li:hover {
+            color: var(--secondary);
+        }
+        .btn-toggler{
+            flex-direction: column;
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            top: 20px;
+            right: 50px;
+            gap: 7px;
+            cursor: pointer;
+            display: none;
+
+        }
+        .btn-toggler div {
+            height: 2px;
+            width: 100%;
+            transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+            background-color: var(--light);
+
+
+        }
+    @media screen and (max-width : 730px) {
+        .btn-toggler{
+            display: flex;
+        }
+        .nav-list ul{
+            position: absolute;
+            top: var(--nav-height);
+            left: -100%;
+            background-color: white;
+            width: 50%;
+            height: calc(100vh - var(--nav-height));
+            flex-direction: column;
+            padding-left: 20px;
+            transition: 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+        }
+        .nav-list ul li {
+            margin-top: 15px;
+            width: 80%;
+            background-color: var(--light);
+            color: var(--dark);
+            max-height: max-content;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        nav.active .nav-list ul{
+            left: 0;
+        }
+        .btn-toggler.active div:nth-child(1){
+            transform: rotateZ(45deg) translateY(10px);
+        }
+        .btn-toggler.active div:nth-child(2){
+           opacity: 0;
+        }
+        .btn-toggler.active div:nth-child(3){
+            transform: rotateZ(-45deg) translateY(-10px);
+        }
+    }
+    </style>
+    <nav id="navbar">
+        <div class="nav-title">
+            Menu
+        </div>
+        <div class="nav-list">
+            <ul>
+                <li>
+                    Accueil
+                </li>
+                <li>
+                    Formations
+                </li>
+                <li>
+                    Services
+                </li>
+                <li>
+                    Contactez-nous 
+                </li>
+
+            </ul>
+        </div>
+        <div class="btn-toggler"id = 'btn-toggler'>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+</body>
+<script>
+    const navbar  = document.getElementById('navbar') ; 
+    const btnToggler  = document.getElementById('btn-toggler') ;
+    btnToggler.addEventListener('click'  , ()=>{
+        navbar.classList.toggle('active')
+        btnToggler.classList.toggle('active')
+    })
+</script>
+</html>
